@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Noto+Serif+Thai:wght@600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥木火土金水比肩劫财食神伤官偏正七杀印日主年月时大运流喜用忌命旺相休囚死天贵人桃花驿马文昌冲合">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=丁七三丑丙主乙乾亥人休伤候值偏健兑八六冲劫十升午卦卯印合吉命喜囚土坎坤壁壬壽大天太如子字學安官害寅寶山岁己巳巽平年庚康忌意戊戌成招文日时旺昌星春晶曜月有木未杀松桃業榴正步死比水流海火照燈物犯玉珠用甲申癸相神祥福离立竹筆粉緣纸肩船艮良节花葫蘆虎蟾补调象貅貓貔財貴賜财贵辛辰运進酉金鈴銀錢長開震靠食馬马驿高魚鳳鴛鴦鶴麒麟龍龜">
 <style>
 /* Layout: one almanac column (max 860px), sticky section chips, pillar grid as the centrepiece */
 :root{
@@ -226,6 +226,46 @@ input[type=text],input[type=date],input[type=time],input[type=number],select{bac
 .tsc{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.9rem;display:flex;flex-direction:column;gap:4px;min-width:0}
 .tsc.hit{border-color:var(--b1);border-width:2px}
 @media (max-width:640px){.kit,.life,.ts{grid-template-columns:1fr}.fixrow{grid-template-columns:auto 18px auto minmax(0,1fr);gap:6px}}
+/* wallpaper */
+.wall{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:22px;padding:16px 18px}
+.phone{position:relative;border-radius:30px;overflow:hidden;border:7px solid var(--ink);aspect-ratio:1179/2556;width:100%;background:var(--sunk);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.phone img{width:100%;height:100%;object-fit:cover;display:block;-webkit-touch-callout:default}
+.phone .clock{position:absolute;top:8%;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4);pointer-events:none;line-height:1.05}
+.phone .clock span{font-size:.8rem;font-weight:500}
+.phone .clock b{font-size:3.4rem;font-weight:600;letter-spacing:-.02em}
+.phone .wload{position:absolute;inset:0;display:grid;place-items:center;font-size:.88rem;color:var(--muted);background:var(--sunk)}
+.phone-cap{font-size:.78rem;color:var(--muted);text-align:center;margin-top:8px}
+.wctl{display:flex;flex-direction:column;gap:14px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips label{position:relative;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:.9rem;background:var(--paper);display:flex;align-items:center;gap:6px}
+.chips label .han{font-size:1.05rem;line-height:1}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips label:has(input:focus-visible){outline:2px solid var(--seal);outline-offset:2px}
+.chips .rec{font-size:.68rem;font-weight:600;color:var(--seal)}
+.chips label:has(input:checked) .rec{color:var(--paper)}
+.why{display:flex;flex-direction:column;gap:6px;border-top:1px dashed var(--line);padding-top:12px}
+.why ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.why li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;font-size:.9rem;align-items:start}
+.why li i{width:16px;height:16px;border-radius:50%;margin-top:4px;border:1px solid var(--line)}
+.howto ol{margin:6px 0 0;padding-left:1.3em;font-size:.88rem;display:flex;flex-direction:column;gap:3px}
+@media (max-width:640px){.wall{grid-template-columns:1fr}.phone-wrap{width:min(250px,78vw);margin:0 auto}}
+/* lucky items */
+.mu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mu{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--paper);align-items:start}
+.mu.avoid{border-style:dashed}
+.mu.avoid .mu-badge{opacity:.6}
+.mu-badge{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;border:1.5px solid currentColor;background:color-mix(in srgb,currentColor 12%,var(--surface));overflow:hidden}
+.mu-badge .han{color:var(--ink);line-height:1;letter-spacing:-.02em}
+.mu-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mu-t .meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.tag{font-size:.72rem;padding:1px 8px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.tag.pos{background:color-mix(in srgb,var(--g2) 15%,transparent);color:var(--g2)}
+.tag.neg{background:color-mix(in srgb,var(--b2) 14%,transparent);color:var(--b2)}
+.startday{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;border:2px solid var(--g2);border-radius:10px;padding:12px 14px;background:color-mix(in srgb,var(--g2) 6%,var(--surface))}
+.startday>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mu-big{font-size:2.4rem;line-height:1}
+@media (max-width:640px){.mu-grid{grid-template-columns:1fr}}
 footer{margin-top:40px;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
 
 @media (max-width:640px){
@@ -308,6 +348,8 @@ img{max-width:100%}
     <button data-go="s-dm">ธาตุประจำตัว</button>
     <button data-go="s-fav">ธาตุให้คุณ/โทษ</button>
     <button data-go="s-boost">เสริมดวง</button>
+    <button data-go="s-mu">ของมงคล</button>
+    <button data-go="s-wall">วอลเปเปอร์ 3D</button>
     <button data-go="s-today">ดวงรายวัน</button>
     <button data-go="s-month">12 เดือนข้างหน้า</button>
     <button data-go="s-luck">วัยจร 10 ปี</button>
@@ -321,6 +363,7 @@ img{max-width:100%}
   </footer>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* ===== BaZi engine (no DOM) ===== */
 const STEMS='甲乙丙丁戊己庚辛壬癸';
@@ -769,6 +812,560 @@ function boostHTML(ch){
   </section>`;
 }
 
+/* ===== wallpaper generator ===== */
+const WISH=[
+ {k:'luck',ch:'福',ph:'福星高照',th:'ดาวโชคส่องนำ ชีวิตราบรื่น',n:'โชคลาภ'},
+ {k:'wealth',ch:'財',ph:'招財進寶',th:'เรียกทรัพย์ เงินทองไหลมา',n:'การเงิน'},
+ {k:'career',ch:'貴',ph:'步步高升',th:'การงานก้าวหน้า เลื่อนขั้น',n:'การงาน'},
+ {k:'love',ch:'緣',ph:'天賜良緣',th:'ความรักดี พบคนที่ใช่',n:'ความรัก'},
+ {k:'health',ch:'康',ph:'健康長壽',th:'สุขภาพแข็งแรง อายุยืน',n:'สุขภาพ'},
+ {k:'study',ch:'學',ph:'學業有成',th:'การเรียนสำเร็จ สอบผ่าน',n:'การเรียน'},
+ {k:'safe',ch:'安',ph:'平安吉祥',th:'แคล้วคลาด ปลอดภัยทุกทาง',n:'แคล้วคลาด'}
+];
+const WSTYLE=[['seal','เหรียญยันต์ 3D'],['pattern','อัญมณีลอย 3D'],['minimal','มินิมอล 3D']];
+const WSIZE={iphone:[1179,2556,'iPhone'],android:[1080,2400,'Android']};
+const WP=[
+ {bg:['#0B3324','#1C6444','#0D3826'],motif:'#9EE0B9',ink:'#F4ECCB',light:false,name:'ลายไผ่ (ธาตุไม้)'},
+ {bg:['#3D0A0E','#8E2620','#470E11'],motif:'#FFB089',ink:'#FFE9BE',light:false,name:'ลายตะวันและเปลวไฟ (ธาตุไฟ)'},
+ {bg:['#2E200D','#7C5C27','#38270F'],motif:'#F0CF7E',ink:'#FFF3D6',light:false,name:'ลายขุนเขา (ธาตุดิน)'},
+ {bg:['#F6F3EA','#D2D6DB','#ECE8DE'],motif:'#7F8994',ink:'#6A5016',light:true,name:'ลายเหรียญและวงโลหะ (ธาตุทอง)'},
+ {bg:['#050F24','#1B3A73','#071631'],motif:'#7FB6EA',ink:'#E6F0FF',light:false,name:'ลายคลื่นน้ำ (ธาตุน้ำ)'}
+];
+const ACC=[['#9EE0B9','#1F6B47'],['#FF9A7A','#B0302A'],['#F0CF7E','#8A6424'],['#E6E9EC','#6E7781'],['#8EC3F0','#1E3F7A']];
+/* Later-Heaven bagua, south at top, clockwise; bits bottom→top */
+const TRI=[
+ {n:'离',b:[1,0,1],e:1,d:'ใต้'},{n:'坤',b:[0,0,0],e:2,d:'ตะวันตกเฉียงใต้'},
+ {n:'兑',b:[1,1,0],e:3,d:'ตะวันตก'},{n:'乾',b:[1,1,1],e:3,d:'ตะวันตกเฉียงเหนือ'},
+ {n:'坎',b:[0,1,0],e:4,d:'เหนือ'},{n:'艮',b:[0,0,1],e:2,d:'ตะวันออกเฉียงเหนือ'},
+ {n:'震',b:[1,0,0],e:0,d:'ตะวันออก'},{n:'巽',b:[0,1,1],e:0,d:'ตะวันออกเฉียงใต้'}
+];
+const WALL={wish:null,style:'seal',size:/android/i.test(navigator.userAgent)?'android':'iphone',text:true,key:null};
+let WALL_CANVAS=null,wallTok=0;
+
+function rgba(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${Math.max(0,Math.min(1,a))})`;}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function wallRecommend(ch){
+  const {yong,roles:R}=ch.an;
+  if(yong===R.W)return {k:'wealth',why:`ธาตุ${EL[yong]}เป็นธาตุทรัพย์ของคุณ`};
+  if(yong===R.O)return {k:'wealth',why:`ธาตุ${EL[yong]}เป็นธาตุผลงานที่ให้กำเนิดทรัพย์`};
+  if(yong===R.K)return {k:'career',why:`ธาตุ${EL[yong]}เป็นธาตุตำแหน่งและอำนาจ`};
+  if(yong===R.R)return {k:'luck',why:`ธาตุ${EL[yong]}เป็นธาตุผู้อุปถัมภ์`};
+  return {k:'safe',why:`ธาตุ${EL[yong]}เป็นธาตุเพื่อนและกำลังใจ`};
+}
+
+const MOTIF=[
+ (c,W,H,col,R,pa)=>{ /* bamboo */
+   const n=7;
+   for(let i=0;i<n;i++){
+     const x=W*(i+0.5)/n+(R()-0.5)*W*0.06,sw=W*(0.02+R()*0.016),top=H*(0.02+R()*0.4),a=(0.08+R()*0.07)*pa;
+     c.fillStyle=rgba(col,Math.min(a,0.45));c.fillRect(x-sw/2,top,sw,H-top);
+     let y=top+H*0.05;
+     while(y<H){
+       c.fillStyle=rgba(col,Math.min(a*1.7,0.6));c.fillRect(x-sw*0.75,y,sw*1.5,sw*0.22);
+       if(R()<0.45){
+         for(let L=0;L<3;L++){
+           const side=R()<0.5?-1:1,len=W*(0.07+R()*0.05);
+           c.save();c.translate(x+side*sw*0.4,y);c.rotate(side*(0.9+R()*0.6));
+           c.beginPath();c.ellipse(0,-len/2,len*0.12,len/2,0,0,Math.PI*2);
+           c.fillStyle=rgba(col,Math.min(a*1.3,0.5));c.fill();c.restore();
+         }
+       }
+       y+=H*(0.06+R()*0.035);
+     }
+   }
+ },
+ (c,W,H,col,R,pa,cy)=>{ /* sun rays + flames */
+   const cx=W/2,n=36;
+   for(let k=0;k<n;k++){
+     const a0=k*2*Math.PI/n,a1=a0+Math.PI/n*0.55;
+     c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,H*1.2,a0,a1);c.closePath();
+     c.fillStyle=rgba(col,(k%2?0.03:0.055)*pa);c.fill();
+   }
+   for(let i=0;i<9;i++){
+     const bx=W*(i+0.5)/9+(R()-0.5)*W*0.05,h=H*(0.1+R()*0.16),w=W*(0.09+R()*0.05);
+     c.beginPath();c.moveTo(bx-w/2,H);
+     c.bezierCurveTo(bx-w/2,H-h*0.5,bx-w*0.1,H-h*0.7,bx+(R()-0.5)*w*0.4,H-h);
+     c.bezierCurveTo(bx+w*0.15,H-h*0.65,bx+w/2,H-h*0.5,bx+w/2,H);
+     c.fillStyle=rgba(col,Math.min((0.07+R()*0.06)*pa,0.4));c.fill();
+   }
+ },
+ (c,W,H,col,R,pa)=>{ /* mountain ridges */
+   for(let j=0;j<5;j++){
+     const base=H*(0.58+j*0.085),amp=H*(0.065-j*0.009),step=W/10;
+     const pts=[];for(let x=-step;x<=W+step;x+=step)pts.push([x,base-amp*(0.2+R()*1.0)]);
+     c.beginPath();c.moveTo(-step,H);c.lineTo(pts[0][0],pts[0][1]);
+     for(let i=1;i<pts.length;i++){const m=[(pts[i-1][0]+pts[i][0])/2,(pts[i-1][1]+pts[i][1])/2];c.quadraticCurveTo(pts[i-1][0],pts[i-1][1],m[0],m[1]);}
+     c.lineTo(W+step,H);c.closePath();
+     c.fillStyle=rgba(col,Math.min((0.05+j*0.03)*pa,0.45));c.fill();
+   }
+ },
+ (c,W,H,col,R,pa,cy)=>{ /* rings + coins */
+   c.lineWidth=W*0.003;
+   for(let rr=W*0.5;rr<H;rr+=W*0.085){c.beginPath();c.arc(W/2,cy,rr,0,Math.PI*2);c.strokeStyle=rgba(col,Math.min(0.12*pa,0.4));c.stroke();}
+   for(let i=0;i<18;i++){
+     const px=R()*W,py=H*(0.04+R()*0.92),rr=W*(0.03+R()*0.035);
+     if(Math.hypot(px-W/2,py-cy)<W*0.44)continue;
+     c.strokeStyle=rgba(col,Math.min((0.16+R()*0.1)*pa,0.5));c.lineWidth=rr*0.13;
+     c.beginPath();c.arc(px,py,rr,0,Math.PI*2);c.stroke();
+     const s=rr*0.55;c.strokeRect(px-s/2,py-s/2,s,s);
+   }
+ },
+ (c,W,H,col,R,pa)=>{ /* waves */
+   c.lineWidth=W*0.0035;
+   for(let y=H*0.03;y<H;y+=H*0.026){
+     const amp=W*(0.01+0.02*y/H),wl=W*(0.3+R()*0.25),ph=R()*Math.PI*2;
+     c.beginPath();
+     for(let x=0;x<=W+1;x+=W/60){const yy=y+Math.sin(x/wl*2*Math.PI+ph)*amp;x===0?c.moveTo(x,yy):c.lineTo(x,yy);}
+     c.strokeStyle=rgba(col,Math.min((0.05+0.12*y/H)*pa,0.45));c.stroke();
+   }
+ }
+];
+
+function fitFont(c,txt,weight,size,family,maxW){
+  let s=size;c.font=`${weight} ${s}px ${family}`;
+  while(c.measureText(txt).width>maxW&&s>8){s*=0.94;c.font=`${weight} ${s}px ${family}`;}
+}
+const HAN_F='"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif';
+const TH_F='Anuphan,"Noto Sans Thai","Thonburi",sans-serif';
+
+function drawSeal(c,cx,cy,r,pal,acc,yong,wish,minimal){
+  c.save();
+  const circ=(rr)=>{c.beginPath();c.arc(cx,cy,rr,0,Math.PI*2);};
+  c.lineWidth=r*(minimal?0.014:0.024);c.strokeStyle=acc;circ(r);c.stroke();
+  if(!minimal){
+    c.lineWidth=r*0.008;c.strokeStyle=rgba(pal.ink,0.45);circ(r*0.95);c.stroke();
+    TRI.forEach((t,i)=>{
+      const th=i*Math.PI/4;
+      c.save();c.translate(cx+Math.sin(th)*r*0.8,cy-Math.cos(th)*r*0.8);c.rotate(th);
+      c.fillStyle=t.e===yong?acc:rgba(pal.ink,0.5);
+      const w=r*0.27,t0=r*0.034,gp=r*0.03;
+      t.b.forEach((bit,k)=>{
+        const yy=(1-k)*(t0+gp);
+        if(bit)c.fillRect(-w/2,yy-t0/2,w,t0);
+        else{const gw=w*0.2;c.fillRect(-w/2,yy-t0/2,(w-gw)/2,t0);c.fillRect(gw/2,yy-t0/2,(w-gw)/2,t0);}
+      });
+      c.restore();
+    });
+    c.lineWidth=r*0.012;c.strokeStyle=rgba(pal.ink,0.6);circ(r*0.62);c.stroke();
+    c.fillStyle=pal.light?'rgba(255,255,255,.5)':'rgba(0,0,0,.22)';circ(r*0.6);c.fill();
+  }
+  c.fillStyle=pal.ink;c.textAlign='center';c.textBaseline='middle';
+  c.font=`700 ${r*(minimal?0.95:0.72)}px ${HAN_F}`;
+  c.shadowColor=pal.light?'rgba(0,0,0,.15)':'rgba(0,0,0,.4)';c.shadowBlur=r*0.05;
+  c.fillText(wish.ch,cx,cy+r*0.03);
+  c.restore();
+}
+
+async function wallFonts(chars){
+  if(!document.fonts||!document.fonts.load)return;
+  try{
+    await Promise.race([
+      Promise.all([document.fonts.load(`700 120px ${HAN_F}`,chars),document.fonts.load(`600 40px ${TH_F}`,'ธาตุเสริมเลขมงคล'),document.fonts.load(`500 40px ${TH_F}`,'ทิศ')]),
+      new Promise(r=>setTimeout(r,3000))
+    ]);
+  }catch(_){}
+}
+
+async function drawWall(){
+  const tok=++wallTok,ch=CH,an=ch.an,y=an.yong,x=an.xi;
+  const [W,H]=WSIZE[WALL.size];
+  const wish=WISH.find(w=>w.k===WALL.wish)||WISH[0];
+  const load=$('#wLoad');if(load)load.hidden=false;
+  await wallFonts(wish.ch+wish.ph);
+  if(tok!==wallTok)return;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const c=cv.getContext('2d');
+  const pal=WP[y],acc=pal.light?ACC[x][1]:ACC[x][0];
+  const R=mulberry(Math.floor(ch.jdUT*1000)%2147483647);
+  const st=WALL.style,minimal=st==='minimal';
+  const cy=H*(st==='pattern'?0.58:0.56),r=W*(st==='seal'?0.36:st==='pattern'?0.29:0.27);
+  let used3D=false;
+  try{const g3=render3D({ch,W,H,st,wish,cyF:cy/H,rFrac:r/W,pal,acc});if(g3){c.drawImage(g3,0,0);used3D=true;}}catch(e){console.warn('3D render failed',e);}
+  if(tok!==wallTok)return;
+  if(!used3D){
+    const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,pal.bg[0]);g.addColorStop(0.62,pal.bg[1]);g.addColorStop(1,pal.bg[2]);
+    c.fillStyle=g;c.fillRect(0,0,W,H);
+    const pa=st==='seal'?1:st==='pattern'?1.8:0;
+    if(pa>0)MOTIF[y](c,W,H,pal.motif,R,pa,cy);
+    const rg=c.createRadialGradient(W/2,cy,0,W/2,cy,r*1.9);
+    rg.addColorStop(0,rgba(acc,pal.light?0.22:0.28));rg.addColorStop(1,rgba(acc,0));
+    c.fillStyle=rg;c.fillRect(0,0,W,H);
+    drawSeal(c,W/2,cy,r,pal,acc,y,wish,minimal);
+  }
+  const sc=c.createLinearGradient(0,H*0.75,0,H);
+  sc.addColorStop(0,rgba(pal.bg[2],0));sc.addColorStop(0.35,rgba(pal.bg[2],0.62));sc.addColorStop(1,rgba(pal.bg[2],0.8));
+  c.fillStyle=sc;c.fillRect(0,H*0.75,W,H*0.25);
+  // phrase
+  c.textAlign='center';c.textBaseline='middle';c.fillStyle=pal.ink;
+  const fs=W*(minimal?0.062:0.078),gap=fs*1.35,y0=cy+r+W*(minimal?0.11:0.13);
+  c.font=`700 ${fs}px ${HAN_F}`;
+  c.save();c.shadowColor=pal.light?'rgba(0,0,0,.18)':'rgba(0,0,0,.55)';c.shadowBlur=fs*0.35;c.shadowOffsetY=fs*0.06;
+  const tg=c.createLinearGradient(0,y0-fs/2,0,y0+fs/2);tg.addColorStop(0,pal.light?pal.ink:'#ffffff');tg.addColorStop(1,pal.light?shade(pal.ink,-0.2):pal.ink);
+  c.fillStyle=tg;
+  [...wish.ph].forEach((h,i,a)=>c.fillText(h,W/2+(i-(a.length-1)/2)*gap,y0));
+  c.restore();
+  c.fillStyle=rgba(pal.ink,0.88);fitFont(c,wish.th,500,W*0.036,TH_F,W*0.8);c.fillText(wish.th,W/2,y0+fs*1.05);
+  if(WALL.text){
+    const yb=H*0.875;
+    c.strokeStyle=rgba(pal.ink,0.35);c.lineWidth=W*0.002;c.beginPath();c.moveTo(W*0.4,yb-W*0.05);c.lineTo(W*0.6,yb-W*0.05);c.stroke();
+    const nm=ch.inp.name||(IS_SAMPLE?'ตัวอย่าง':'');
+    const l1=`${nm?nm+' · ':''}ดวงธาตุ${EL[stemEl(ch.dm)]} ${STEMS[ch.dm]}`;
+    const l2=`เสริมธาตุ${EL[y]} ${EL_ZH[y]} · เลขมงคล ${LUCKY[y].num} · ทิศ${LUCKY[y].dir.split(' / ')[0]}`;
+    c.fillStyle=rgba(pal.ink,0.9);fitFont(c,l1,600,W*0.034,TH_F,W*0.84);c.fillText(l1,W/2,yb);
+    c.fillStyle=rgba(pal.ink,0.72);fitFont(c,l2,500,W*0.028,TH_F,W*0.86);c.fillText(l2,W/2,yb+W*0.052);
+  }
+  if(tok!==wallTok)return;
+  WALL_CANVAS=cv;
+  const img=$('#wImg');if(!img)return;
+  img.onload=()=>{const l=$('#wLoad');if(l)l.hidden=true;};
+  img.src=cv.toDataURL('image/jpeg',0.9);
+  $('#wPhone').style.aspectRatio=`${W}/${H}`;
+}
+
+async function saveWall(){
+  const msg=$('#wMsg');
+  if(!WALL_CANVAS)return;
+  const wish=WISH.find(w=>w.k===WALL.wish);
+  const blob=await new Promise(r=>WALL_CANVAS.toBlob(r,'image/jpeg',0.93));
+  if(!blob){msg.textContent='สร้างไฟล์ไม่สำเร็จ ให้กดค้างที่ภาพตัวอย่างแล้วเลือก "บันทึกรูปภาพ"';return;}
+  const name=`wallpaper-${EL_KEY[CH.an.yong]}-${wish.k}.jpg`;
+  try{
+    const file=new File([blob],name,{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'วอลเปเปอร์เสริมดวง'});
+      msg.textContent='เลือก "บันทึกภาพ" ในหน้าต่างแชร์ แล้วไปตั้งเป็นวอลเปเปอร์ได้เลย';return;
+    }
+  }catch(e){if(e&&e.name==='AbortError')return;}
+  try{
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+    msg.textContent=`บันทึกไฟล์ ${name} แล้ว ถ้าไม่พบไฟล์ ให้กดค้างที่ภาพตัวอย่างแล้วเลือก "บันทึกรูปภาพ"`;
+  }catch(_){msg.textContent='เบราว์เซอร์นี้บันทึกไฟล์ไม่ได้ ให้กดค้างที่ภาพตัวอย่างแล้วเลือก "บันทึกรูปภาพ"';}
+}
+
+function wallHTML(ch){
+  const an=ch.an,y=an.yong,x=an.xi,ji=an.ji;
+  const key=`${ch.jdUT}|${ch.inp.gender}`;
+  const rec=wallRecommend(ch);
+  if(WALL.key!==key){WALL.key=key;WALL.wish=rec.k;}
+  const radio=(grp,k,label,checked)=>`<label><input type="radio" name="${grp}" id="${grp}-${k}" value="${k}"${checked?' checked':''}>${label}</label>`;
+  const pal=WP[y],acc=pal.light?ACC[x][1]:ACC[x][0];
+  const hot=TRI.filter(t=>t.e===y);
+  return `<section class="sec" id="s-wall">
+    <div class="sec-head"><span class="han">壁纸</span><h2>วอลเปเปอร์เสริมดวง</h2><span class="sub">สร้างจากธาตุให้คุณของดวงคุณ บันทึกแล้วตั้งเป็นหน้าจอล็อกและหน้าจอหลัก</span></div>
+    <div class="panel wall">
+      <div class="phone-wrap">
+        <div class="phone" id="wPhone"><img id="wImg" alt="ตัวอย่างวอลเปเปอร์เสริมดวง"><div class="clock" aria-hidden="true"><span id="wDate"></span><b id="wTime"></b></div><div class="wload" id="wLoad">กำลังสร้างภาพ…</div></div>
+        <p class="phone-cap">นาฬิกาเป็นตัวอย่างตำแหน่งบนหน้าจอล็อก ไม่อยู่ในภาพจริง</p>
+      </div>
+      <div class="wctl">
+        <div><h3>ขอพรเรื่อง</h3>
+          <div class="chips">${WISH.map(w=>radio('wwish',w.k,`<span class="han">${w.ch}</span>${w.n}${w.k===rec.k?' <span class="rec">แนะนำ</span>':''}`,w.k===WALL.wish)).join('')}</div>
+          <p class="small muted" style="margin-top:6px">แนะนำ ${WISH.find(w=>w.k===rec.k).n} เพราะ${rec.why}</p></div>
+        <div><h3>รูปแบบ</h3><div class="chips">${WSTYLE.map(s=>radio('wstyle',s[0],s[1],s[0]===WALL.style)).join('')}</div></div>
+        <div><h3>ขนาดจอ</h3><div class="chips">${Object.entries(WSIZE).map(([k,v])=>radio('wsize',k,`${v[2]} ${v[0]}×${v[1]}`,k===WALL.size)).join('')}</div></div>
+        <label class="chk"><input type="checkbox" id="wText"${WALL.text?' checked':''}> แสดงชื่อ เลขมงคล และทิศมงคลบนภาพ</label>
+        <div class="form-actions" style="justify-content:flex-start"><button class="btn primary" id="wSave" type="button">บันทึกภาพ</button></div>
+        <p class="small muted" id="wMsg">บนมือถือกดค้างที่ภาพตัวอย่างแล้วเลือก "บันทึกรูปภาพ" ได้เช่นกัน</p>
+        <div class="why"><h3>ภาพนี้ออกแบบจากดวงคุณ</h3><ul>
+          <li><i style="background:${pal.bg[1]}"></i><span>พื้นสี${colorNames(y,2)} ธาตุ${EL[y]} ซึ่งเป็นธาตุให้คุณหลัก เติมพลังที่ดวงต้องการทุกครั้งที่มองจอ</span></li>
+          <li><i style="background:${pal.motif}"></i><span>เหรียญยันต์ 3D วัสดุ${['หยกเขียว','แล็กเกอร์แดง','อำพัน','เงินขัดเงา','ลาพิสสีน้ำเงิน'][y]}ธาตุ${EL[y]} ขอบเหรียญสีธาตุ${EL[x]} พร้อม${pal.name}และอัญมณีลอยตามธาตุ</span></li>
+          <li><i style="background:${acc}"></i><span>วงแหวนและแสงรอบตราเป็นสีธาตุ${EL[x]} ธาตุเสริม หนุนธาตุหลักอีกชั้น</span></li>
+          <li><i style="background:${acc}"></i><span>ยันต์แปดทิศ (八卦) ไฮไลต์ <span class="han">${hot.map(t=>t.n).join(' ')}</span> ทิศ${hot.map(t=>t.d).join(' และ ')} ซึ่งเป็นทิศธาตุ${EL[y]}</span></li>
+          <li><i style="background:${COLORS[ji][0][1]}"></i><span>ไม่มีสี${colorNames(ji,2)} ของธาตุ${EL[ji]}ที่ให้โทษ</span></li>
+          <li><i style="background:var(--sunk)"></i><span>ส่วนบนของภาพเว้นว่างไว้ให้นาฬิกาและวิดเจ็ต</span></li>
+        </ul></div>
+        <details class="calc howto"><summary>วิธีตั้งเป็นวอลเปเปอร์</summary>
+          <p class="small" style="margin-top:6px"><b>iPhone:</b></p><ol><li>เปิดแอพรูปภาพ แล้วเลือกภาพที่บันทึก</li><li>กดปุ่มแชร์ แล้วเลือก "ใช้เป็นภาพพื้นหลัง"</li><li>กด "เพิ่ม" แล้วเลือก "ตั้งค่าเป็นคู่ภาพพื้นหลัง"</li></ol>
+          <p class="small" style="margin-top:6px"><b>Android:</b></p><ol><li>เปิดคลังภาพ แล้วเลือกภาพที่บันทึก</li><li>กด ⋮ แล้วเลือก "ตั้งเป็นวอลเปเปอร์"</li><li>เลือก "หน้าจอล็อกและหน้าจอหลัก"</li></ol>
+          <p class="small muted" style="margin-top:6px">ควรเปลี่ยนภาพใหม่เมื่อขึ้นปีจีน (ลี่ชุน ราว 4 ก.พ.) หรือเมื่อเป้าหมายเปลี่ยน</p>
+        </details>
+      </div>
+    </div>
+  </section>`;
+}
+
+function initWall(){
+  const tick=()=>{const n=new Date(),t=$('#wTime'),d=$('#wDate');if(!t)return;t.textContent=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`;d.textContent=`วัน${TH_WF[n.getDay()]}ที่ ${n.getDate()} ${TH_MF[n.getMonth()]}`;};
+  tick();clearInterval(initWall._t);initWall._t=setInterval(tick,30000);
+  document.querySelectorAll('input[name=wwish]').forEach(i=>i.onchange=()=>{WALL.wish=i.value;drawWall();});
+  document.querySelectorAll('input[name=wstyle]').forEach(i=>i.onchange=()=>{WALL.style=i.value;drawWall();});
+  document.querySelectorAll('input[name=wsize]').forEach(i=>i.onchange=()=>{WALL.size=i.value;drawWall();});
+  $('#wText').onchange=e=>{WALL.text=e.target.checked;drawWall();};
+  $('#wSave').onclick=saveWall;
+  drawWall();
+}
+
+/* ===== 3D wallpaper (three.js r128) ===== */
+const GEMC=['#1E9E62','#E0322B','#E2A72E','#D9B65A','#2456C8'];
+const FACE=[{c:'#136640',m:0,ro:.16,cc:1},{c:'#951420',m:0,ro:.2,cc:1},{c:'#D19A2C',m:.35,ro:.24,cc:.6},{c:'#DCE1E6',m:1,ro:.2,cc:.2},{c:'#1E3F8F',m:0,ro:.12,cc:1}];
+let R3=null;
+function get3D(){
+  if(!window.THREE)return null;
+  if(R3)return R3;
+  try{
+    const cv=document.createElement('canvas');
+    const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});
+    r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.setPixelRatio(1);
+    const env=new THREE.Scene();
+    env.add(new THREE.Mesh(new THREE.BoxGeometry(20,20,20),new THREE.MeshBasicMaterial({color:0x3a3a3a,side:THREE.BackSide})));
+    const box=(w,h,pos,col,k)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(col).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(...pos);m.lookAt(0,0,0);env.add(m);};
+    box(12,12,[0,9,0],0xffffff,5);box(6,6,[-8,2,6],0xffffff,6);box(4,8,[8,3,2],0xffe6c0,4);box(10,3,[0,2,-9],0xffffff,3);box(8,2,[0,-8,4],0xffffff,1.2);
+    const pm=new THREE.PMREMGenerator(r);
+    R3={r,cv,envTex:pm.fromScene(env,0.04).texture};
+    return R3;
+  }catch(e){console.warn('3D off',e);return null;}
+}
+function tex(c){const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;}
+
+function faceCanvases(wish,yong,charCol,size){
+  const mk=()=>{const c=document.createElement('canvas');c.width=c.height=size;return c;};
+  const col=mk(),met=mk(),hgt=mk(),alp=mk();
+  const S=size,C=S/2;
+  const paint=(ctx,fg,bg,blur)=>{
+    ctx.fillStyle=bg;ctx.fillRect(0,0,S,S);
+    ctx.fillStyle=fg;ctx.strokeStyle=fg;
+    ctx.lineWidth=S*0.012;ctx.beginPath();ctx.arc(C,C,S*0.31,0,Math.PI*2);ctx.stroke();
+    ctx.lineWidth=S*0.006;ctx.beginPath();ctx.arc(C,C,S*0.475,0,Math.PI*2);ctx.stroke();
+    TRI.forEach((t,i)=>{
+      const th=i*Math.PI/4;ctx.save();ctx.translate(C+Math.sin(th)*S*0.4,C-Math.cos(th)*S*0.4);ctx.rotate(th);
+      if(typeof fg==='function')ctx.fillStyle=fg(t);
+      const w=S*0.12,t0=S*0.016,gp=S*0.013;
+      t.b.forEach((bit,k)=>{const yy=(1-k)*(t0+gp);if(bit)ctx.fillRect(-w/2,yy-t0/2,w,t0);else{const gw=w*0.22;ctx.fillRect(-w/2,yy-t0/2,(w-gw)/2,t0);ctx.fillRect(gw/2,yy-t0/2,(w-gw)/2,t0);}});
+      ctx.restore();
+    });
+    ctx.fillStyle=typeof fg==='function'?fg(null):fg;
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`700 ${S*0.42}px ${HAN_F}`;
+    ctx.fillText(wish.ch,C,C+S*0.015);
+  };
+  // color
+  const cc=col.getContext('2d');
+  const hot=FACE[yong].c;
+  paint(cc,t=>t===null?charCol:(t.e===yong?charCol:shade(hot,yong===3?-0.25:0.35)),FACE[yong].c);
+  // metalness (blue channel)
+  paint(met.getContext('2d'),'#9999ff',yong===3?'#ffffff':'#000000');
+  // height
+  const tmp=mk();paint(tmp.getContext('2d'),'#ffffff','#000000');
+  const hc=hgt.getContext('2d');hc.fillStyle='#000';hc.fillRect(0,0,S,S);
+  try{hc.filter=`blur(${Math.round(S*0.006)}px)`;}catch(_){}
+  hc.drawImage(tmp,0,0);hc.filter='none';
+  const ac=alp.getContext('2d');ac.fillStyle='#000';ac.fillRect(0,0,S,S);ac.fillStyle='#fff';ac.beginPath();ac.arc(C,C,S*0.497,0,Math.PI*2);ac.fill();
+  return {col,met,hgt,alp};
+}
+function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16&255,g=n>>8&255,b=n&255;const f=v=>Math.round(k>0?v+(255-v)*k:v*(1+k));return `rgb(${f(r)},${f(g)},${f(b)})`;}
+
+function gemGeo(e,R){
+  const T=THREE;
+  if(e===0){const p=[[0,-0.36],[0.12,-0.24],[0.12,0.22],[0,0.44]].map(a=>new T.Vector2(a[0],a[1]));return new T.LatheGeometry(p,6);}
+  if(e===1){const g=new T.OctahedronGeometry(0.22,0);g.scale(1,1.7,1);return g;}
+  if(e===2){if(R()<0.5)return new T.BoxGeometry(0.3,0.3,0.3);const g=new T.SphereGeometry(0.2,32,20);g.scale(1,0.55,0.85);return g;}
+  if(e===3){if(R()<0.35)return new T.SphereGeometry(0.17,48,32);
+    const s=new T.Shape();s.absarc(0,0,0.22,0,Math.PI*2,false);const h=new T.Path();const q=0.06;h.moveTo(-q,-q);h.lineTo(q,-q);h.lineTo(q,q);h.lineTo(-q,q);h.lineTo(-q,-q);s.holes.push(h);
+    const g=new T.ExtrudeGeometry(s,{depth:0.04,bevelEnabled:true,bevelThickness:0.014,bevelSize:0.014,bevelSegments:3,curveSegments:48});g.center();return g;}
+  if(R()<0.6)return new T.SphereGeometry(0.19,48,32);
+  const p=[];for(let i=0;i<=24;i++){const t=i/24,a=t*Math.PI;p.push(new T.Vector2(Math.sin(a)*0.2*(1-t*0.55)+(t>0.85?0:0),-Math.cos(a)*0.22-t*0.18));}
+  return new T.LatheGeometry(p,48);
+}
+function gemMat(e){
+  const T=THREE;
+  return new T.MeshPhysicalMaterial({color:new T.Color(GEMC[e]).convertSRGBToLinear(),metalness:e===3?1:0.05,roughness:e===3?0.16:0.08,clearcoat:1,clearcoatRoughness:0.04,envMapIntensity:1.3});
+}
+
+function render3D(o){
+  const R3x=get3D();if(!R3x)return null;
+  const T=THREE,{r}=R3x,{ch,W,H,st,wish,cyF,rFrac,pal,acc}=o;
+  const an=ch.an,y=an.yong,x=an.xi;
+  const rand=mulberry(Math.floor(ch.jdUT*1000)%2147483647+7);
+  r.setSize(W,H,false);
+  const sc=new T.Scene();sc.environment=R3x.envTex;
+  // background
+  const bw=Math.round(W/2),bh=Math.round(H/2),bg=document.createElement('canvas');bg.width=bw;bg.height=bh;
+  const b=bg.getContext('2d');
+  const gr=b.createLinearGradient(0,0,0,bh);gr.addColorStop(0,pal.bg[0]);gr.addColorStop(0.62,pal.bg[1]);gr.addColorStop(1,pal.bg[2]);b.fillStyle=gr;b.fillRect(0,0,bw,bh);
+  if(st!=='minimal')MOTIF[y](b,bw,bh,pal.motif,rand,st==='pattern'?0.75:0.5,bh*cyF);
+  const rg=b.createRadialGradient(bw/2,bh*cyF,0,bw/2,bh*cyF,bw*0.9);rg.addColorStop(0,rgba(acc,pal.light?0.35:0.42));rg.addColorStop(0.5,rgba(acc,0.1));rg.addColorStop(1,rgba(acc,0));b.fillStyle=rg;b.fillRect(0,0,bw,bh);
+  for(let i=0;i<22;i++){const px=rand()*bw,py=rand()*bh,rr=bw*(0.01+rand()*0.05);const g2=b.createRadialGradient(px,py,0,px,py,rr);const cc=rand()<0.5?acc:(pal.light?'#ffffff':'#ffffff');g2.addColorStop(0,rgba(cc,0.05+rand()*0.12));g2.addColorStop(1,rgba(cc,0));b.fillStyle=g2;b.fillRect(px-rr,py-rr,rr*2,rr*2);}
+  const bgT=tex(bg);sc.background=bgT;
+  // camera framing
+  const visW=1/rFrac,visH=visW*H/W,fov=30,d=visH/2/Math.tan(fov/2*Math.PI/180);
+  const cam=new T.PerspectiveCamera(fov,W/H,0.1,100);cam.position.set(0,0,d);cam.lookAt(0,0,0);
+  const yM=(0.5-cyF)*visH;
+  // lights
+  sc.add(new T.HemisphereLight(0xffffff,new T.Color(pal.bg[2]),0.45));
+  const key=new T.DirectionalLight(0xffffff,1.5);key.position.set(-3,4,6);sc.add(key);
+  const rim=new T.PointLight(new T.Color(acc),2.2,9);rim.position.set(1.8,yM-0.6,-1.8);sc.add(rim);
+  const rim2=new T.PointLight(0xffffff,0.8,10);rim2.position.set(-2,yM+2,-1);sc.add(rim2);
+  // medallion
+  const med=new T.Group();med.position.set(0,yM,0);med.rotation.set(-0.07,0.24,0.02);sc.add(med);
+  const F=FACE[y];
+  const charCol=(y===2||y===3)?ACC[x][1]:ACC[x][0];
+  const fc=faceCanvases(wish,y,charCol,1024);
+  const seg=300,fg=new T.PlaneGeometry(1.8,1.8,seg,seg);
+  const hc=fc.hgt.getContext('2d').getImageData(0,0,1024,1024).data;
+  const pos=fg.attributes.position,uv=fg.attributes.uv;
+  for(let i=0;i<pos.count;i++){
+    const u=uv.getX(i),v=uv.getY(i);const px=Math.min(1023,Math.floor(u*1023)),py=Math.min(1023,Math.floor((1-v)*1023));
+    const h=hc[(py*1024+px)*4]/255;const rr=Math.hypot(u-0.5,v-0.5)*2;
+    pos.setZ(i,h*0.085+0.035*Math.max(0,1-rr*rr));
+  }
+  fg.computeVertexNormals();
+  const fm=new T.MeshPhysicalMaterial({map:tex(fc.col),metalnessMap:new T.CanvasTexture(fc.met),alphaMap:new T.CanvasTexture(fc.alp),alphaTest:0.5,metalness:1,roughness:F.ro,clearcoat:F.cc,clearcoatRoughness:0.05,envMapIntensity:0.95});
+  const face=new T.Mesh(fg,fm);face.position.z=0.07;med.add(face);
+  const back=new T.Mesh(new T.CylinderGeometry(0.9,0.9,0.16,96),new T.MeshPhysicalMaterial({color:new T.Color(F.c).convertSRGBToLinear(),metalness:F.m,roughness:F.ro,clearcoat:F.cc}));back.rotation.x=Math.PI/2;med.add(back);
+  const prof=[[0.88,-0.1],[0.89,0.09],[0.94,0.165],[1.02,0.14],[1.065,0],[1.02,-0.14],[0.94,-0.165],[0.89,-0.09],[0.88,-0.1]].map(a=>new T.Vector2(a[0],a[1]));
+  const rimG=new T.LatheGeometry(prof,160);rimG.rotateX(Math.PI/2);
+  const rimC=GEMC[x];
+  med.add(new T.Mesh(rimG,new T.MeshPhysicalMaterial({color:new T.Color(rimC).convertSRGBToLinear(),metalness:1,roughness:0.17,clearcoat:0.5,envMapIntensity:1.4})));
+  // halo rings
+  const hm=new T.MeshStandardMaterial({color:new T.Color(acc).convertSRGBToLinear(),emissive:new T.Color(acc).convertSRGBToLinear(),emissiveIntensity:1.6,roughness:0.4});
+  const h1=new T.Mesh(new T.TorusGeometry(1.32,0.016,16,220),hm);h1.position.set(0,yM,-0.55);h1.rotation.set(0.18,-0.25,0);sc.add(h1);
+  if(st!=='minimal'){const h2=new T.Mesh(new T.TorusGeometry(1.55,0.007,12,220),hm);h2.position.set(0,yM,-0.9);h2.rotation.set(-0.3,0.35,0);sc.add(h2);}
+  // floating gems
+  const N=st==='pattern'?26:st==='seal'?13:5;
+  const mats=[gemMat(y),gemMat(x)];
+  let placed=0,tries=0;const v=new T.Vector3();
+  while(placed<N&&tries<600){
+    tries++;
+    const z=-4+rand()*4.6,xx=(rand()-0.5)*visW*(1.15+(-z)*0.12),yy=(rand()-0.5)*visH*(1.05+(-z)*0.1);
+    v.set(xx,yy,z).project(cam);const sx=(v.x+1)/2,sy=(1-v.y)/2;
+    if(sx<-0.05||sx>1.05||sy<-0.03||sy>1.03)continue;
+    const dx=(sx-0.5)*W,dy=(sy-cyF)*H;
+    const dd=Math.hypot(dx,dy);if(dd<rFrac*W*1.15||(dd<rFrac*W*1.4&&z>-2.5))continue;
+    if(sy>0.73&&sy<0.95&&Math.abs(sx-0.5)<0.44&&z>-3)continue;
+    if(sy<0.32&&rand()<0.75)continue;
+    const useX=rand()<0.3,e=useX?x:y;
+    const m=new T.Mesh(gemGeo(e,rand),mats[useX?1:0]);
+    const s=(st==='minimal'?0.55:0.65)+rand()*0.75;m.scale.setScalar(s);
+    m.position.set(xx,yy,z);m.rotation.set(rand()*6.28,rand()*6.28,rand()*6.28);
+    sc.add(m);placed++;
+  }
+  r.render(sc,cam);
+  const out=document.createElement('canvas');out.width=W;out.height=H;out.getContext('2d').drawImage(R3x.cv,0,0,W,H);
+  sc.traverse(o2=>{if(o2.geometry)o2.geometry.dispose();if(o2.material){[].concat(o2.material).forEach(mm=>{['map','metalnessMap','alphaMap'].forEach(k=>mm[k]&&mm[k].dispose());mm.dispose();});}});
+  bgT.dispose();
+  return out;
+}
+/* ===== lucky items (สายมู) ===== */
+const MU=[
+ {zh:'竹',n:'ไผ่กวนอิม / ต้นกวักมรกต',e:0,cat:'home',use:'ต้นไม้มงคลใบเขียวสด ดูแลไม่ให้เหี่ยว',place:'ทิศตะวันออก หรือข้างโต๊ะทำงาน'},
+ {zh:'玉',n:'กำไลหยกเขียว',e:0,cat:'wear',use:'ใส่ข้อมือซ้ายเพื่อรับพลัง',place:'สวมติดตัวทุกวัน'},
+ {zh:'珠',n:'ประคำไม้หอม / ไม้กฤษณา',e:0,cat:'wear',use:'ใช้สวดมนต์หรือใส่เป็นสร้อยข้อมือ',place:'สวมติดตัว'},
+ {zh:'船',n:'เรือสำเภาไม้',e:0,cat:'home',use:'สำเภาบรรทุกทรัพย์เข้าบ้าน',place:'หัวเรือหันเข้าในบ้าน'},
+ {zh:'馬',n:'ม้ามงคลสีแดง / ภาพม้าวิ่งสู่ตะวัน',e:1,cat:'home',use:'เสริมพลังเดินหน้าและชื่อเสียง',place:'ทิศใต้ หันหัวเข้าในห้อง'},
+ {zh:'燈',n:'โคมไฟเกลือหิมาลัย / โคมแดง',e:1,cat:'home',use:'เปิดไฟอุ่นทุกเย็น เติมพลังไฟ',place:'ทิศใต้ของห้อง'},
+ {zh:'榴',n:'สร้อยข้อมือโกเมน / คาร์เนเลียน',e:1,cat:'wear',use:'เพิ่มความกล้าและเสน่ห์',place:'สวมติดตัว'},
+ {zh:'鳳',n:'หงส์คู่ (นกฟีนิกซ์)',e:1,cat:'home',use:'เสริมชื่อเสียงและความรัก',place:'ทิศใต้ วางเป็นคู่'},
+ {zh:'晶',n:'ถ้ำคริสตัล / ก้อนซิทริน',e:2,cat:'home',use:'ดูดซับพลังดี เสริมความมั่นคงของทรัพย์',place:'กลางบ้าน หรือทิศตะวันออกเฉียงเหนือ'},
+ {zh:'貓',n:'แมวกวักเซรามิก',e:2,cat:'home',use:'กวักเรียกลูกค้าและเงินทอง',place:'ใกล้ประตูหรือหน้าร้าน หันหน้าออก'},
+ {zh:'象',n:'ช้างคู่เซรามิก / หิน',e:2,cat:'home',use:'เสริมความมั่นคง ผู้ใหญ่ค้ำจุน',place:'ขนาบประตู งวงชูขึ้น'},
+ {zh:'虎',n:'สร้อยข้อมือไทเกอร์อาย',e:2,cat:'wear',use:'เสริมความมั่นใจและการตัดสินใจ',place:'สวมติดตัว'},
+ {zh:'鈴',n:'กระดิ่งลมโลหะ 6 แท่ง',e:3,cat:'home',use:'เสียงโลหะปลุกพลังทองและสลายพลังเสีย',place:'ทิศตะวันตก หรือตะวันตกเฉียงเหนือ'},
+ {zh:'錢',n:'เหรียญจีนโบราณ 6 เหรียญ',e:3,cat:'carry',use:'ร้อยรวมกันเป็นพวง เสริมการเงิน',place:'ใส่กระเป๋าสตางค์หรือลิ้นชักเก็บเงิน'},
+ {zh:'葫',n:'น้ำเต้าทองเหลือง (หูหลู)',e:3,cat:'home',use:'ดูดพลังป่วยและสิ่งไม่ดี',place:'หัวเตียง หรือข้างหมอน'},
+ {zh:'銀',n:'เครื่องประดับเงินแท้ / ทองคำ',e:3,cat:'wear',use:'ทรงกลมหรือทรงโค้งดีที่สุด',place:'สวมติดตัว'},
+ {zh:'魚',n:'ตู้ปลา / น้ำพุเล็ก',e:4,cat:'home',use:'น้ำไหลเวียนคือทรัพย์ไหลเข้า',place:'ทิศเหนือ ห้องนั่งเล่น (ห้ามในห้องนอน)'},
+ {zh:'龜',n:'เต่ามังกร',e:4,cat:'home',use:'เป็นหลังพิง เสริมผู้ใหญ่สนับสนุน',place:'หลังโต๊ะทำงาน'},
+ {zh:'曜',n:'สร้อยข้อมือนิล / ออบซิเดียน',e:4,cat:'wear',use:'ป้องกันพลังลบ เสริมปัญญา',place:'สวมติดตัว'},
+ {zh:'海',n:'ภาพน้ำตกหรือทะเล',e:4,cat:'home',use:'เลือกภาพน้ำไหลเข้าหาบ้าน',place:'ผนังทิศเหนือ หรือหน้าบ้าน'}
+];
+const MU_WISH={
+ wealth:[{zh:'貔貅',n:'ปี่เซียะ',use:'กินทรัพย์ไม่มีถ่าย หันหัวออกนอกประตูหรือหน้าต่าง ห้ามวางในห้องนอน'},{zh:'金蟾',n:'คางคกสามขาคาบเหรียญ',use:'กลางวันหันหน้าเข้าบ้าน ห้ามวางบนพื้น'},{zh:'財貓',n:'แมวกวัก',use:'มือซ้ายกวักเรียกลูกค้า มือขวากวักเรียกเงิน'}],
+ luck:[{zh:'福',n:'ป้ายตัวอักษร 福 กลับหัว',use:'ติดประตูด้านใน หมายถึงโชคมาถึงบ้าน'},{zh:'葫蘆',n:'น้ำเต้า',use:'เก็บโชค ปัดสิ่งไม่ดีออกจากบ้าน'},{zh:'如意',n:'หยู่อี้ คทาสมปรารถนา',use:'วางบนโต๊ะทำงาน ขอให้สมหวังทุกเรื่อง'}],
+ career:[{zh:'龍龜',n:'เต่ามังกร',use:'วางหลังโต๊ะทำงาน เสริมผู้ใหญ่สนับสนุน'},{zh:'馬',n:'ม้าเหยียบเหรียญ',use:'วางบนโต๊ะ หันหัวออกด้านนอก'},{zh:'靠山',n:'ภาพภูเขาหลังที่นั่ง',use:'แขวนหลังที่นั่งทำงาน มีหลักพิงมั่นคง'}],
+ love:[{zh:'鴛鴦',n:'เป็ดแมนดารินคู่',use:'วางในห้องนอนเป็นคู่เสมอ ห้ามวางตัวเดียว'},{zh:'桃花',n:'ดอกท้อ / ดอกไม้สด',use:'เปลี่ยนดอกไม้ก่อนเหี่ยว'},{zh:'粉晶',n:'โรสควอตซ์',use:'วางข้างเตียงหรือพกติดตัว'}],
+ health:[{zh:'葫蘆',n:'น้ำเต้าทองเหลือง',use:'วางหัวเตียง ดูดพลังป่วย'},{zh:'松',n:'ต้นไม้ฟอกอากาศ',use:'วางในห้องนอนหรือห้องทำงาน'},{zh:'鶴',n:'นกกระเรียนคู่',use:'สัญลักษณ์อายุยืน วางห้องผู้ใหญ่ในบ้าน'}],
+ study:[{zh:'文昌',n:'เจดีย์บุ๋นชาง 9 ชั้น',use:'วางบนโต๊ะเรียน เสริมสมาธิและการสอบ'},{zh:'筆',n:'พู่กันจีน 4 ด้าม',use:'แขวนหรือวางบนโต๊ะเรียน'},{zh:'水晶',n:'คริสตัลใส / อเมทิสต์',use:'วางบนโต๊ะเรียน ช่วยให้หัวโล่ง'}],
+ safe:[{zh:'八卦',n:'ยันต์แปดทิศ',use:'พกติดตัวหรือแขวนในรถ (กระจกแปดทิศใช้นอกบ้านเท่านั้น)'},{zh:'麒麟',n:'กิเลน',use:'วางหน้าบ้านเป็นคู่ ป้องกันสิ่งไม่ดี'},{zh:'葫蘆',n:'น้ำเต้า',use:'แขวนในรถ แคล้วคลาดการเดินทาง'}]
+};
+const MAT=['หยกเขียว ไม้ หรือสีเขียว','หินสีแดง คาร์เนเลียน หรือสีแดง','เซรามิก ซิทริน หรือสีเหลือง','ทองเหลือง ทองแดง หรือเงิน','นิล ออบซิเดียน หรือคริสตัลใส'];
+const CAT={home:'วางในบ้าน',wear:'สวมใส่',carry:'พกติดตัว'};
+const BR_DIR=['เหนือ','ตะวันออกเฉียงเหนือ','ตะวันออกเฉียงเหนือ','ตะวันออก','ตะวันออกเฉียงใต้','ตะวันออกเฉียงใต้','ใต้','ตะวันตกเฉียงใต้','ตะวันตกเฉียงใต้','ตะวันตก','ตะวันตกเฉียงเหนือ','ตะวันตกเฉียงเหนือ'];
+const MU_ST={wish:null,key:null};
+
+function bestHoursOf(ch,dp){
+  const hrs=[];
+  for(let hb=0;hb<12;hb++){const hs=((dp.s%5)*2+hb)%10;let v=ch.an.f[stemEl(hs)]*1.2+ch.an.f[BR_EL[hb]];if(isClash(hb,ch.pillars.day.b))v-=3;if(isClash(hb,dp.b))v-=2;if(NOBLE[ch.dm].includes(hb))v+=1.5;hrs.push([hb,v]);}
+  return hrs.sort((p,q)=>q[1]-p[1]).slice(0,2).sort((p,q)=>mod(p[0]*2-1,24)-mod(q[0]*2-1,24)).map(h=>h[0]);
+}
+function monthScoreList(ch){
+  const t=todayYMD(),ms=solarMonths(jdFromDate(t[0],t[1],t[2])+0.5,12);
+  const age=(jdFromDate(...t)-ch.jdUT)/365.2425,lp=ch.luck.find(l=>age>=l.ageFrom&&age<l.ageTo);
+  const lps=lp?scorePeriod(ch,lp.s,lp.b).score:50;
+  return ms.map(m=>{const r=scorePeriod(ch,m.pillar.s,m.pillar.b),yr=scorePeriod(ch,m.year.s,m.year.b);
+    return {m,r,sc:Math.round(clamp(r.score+0.2*(yr.score-50)+0.12*(lps-50),5,98))};});
+}
+function muCard(it,opt){
+  const zl=[...it.zh].length,fs=zl>=3?'.85rem':zl===2?'1.05rem':'1.5rem';
+  return `<div class="mu${opt.avoid?' avoid':''}"><span class="mu-badge ${elc(opt.el)}"><span class="han" style="font-size:${fs}">${it.zh}</span></span>
+    <div class="mu-t"><b>${it.n}</b><span class="small">${it.use}</span>${opt.place?`<span class="small muted">${opt.place}</span>`:''}
+    <span class="meta">${opt.tags.map(t=>`<span class="tag ${t[1]||''}">${t[0]}</span>`).join('')}</span></div></div>`;
+}
+function muHTML(ch){
+  const an=ch.an,y=an.yong,x=an.xi,ji=an.ji,f=an.f;
+  const key=`${ch.jdUT}|${ch.inp.gender}`;
+  const rec=wallRecommend(ch);
+  if(MU_ST.key!==key){MU_ST.key=key;MU_ST.wish=rec.k;}
+  const wish=MU_ST.wish;
+  const peachDir=BR_DIR[PEACH[ch.pillars.day.b%4]],wenDir=BR_DIR[WENCHANG[ch.dm]];
+  const wplace={love:`ทิศดาวเสน่ห์ของคุณ: ทิศ${peachDir}`,study:`ทิศดาวปัญญาของคุณ: ทิศ${wenDir}`};
+  const wishCards=MU_WISH[wish].map(it=>muCard(it,{el:y,place:wplace[wish]||`ทิศมงคลของคุณ: ทิศ${LUCKY[y].dir}`,tags:[[`เลือกวัสดุ${MAT[y]}`,'pos'],[`เลี่ยง${MAT[ji]}`,'neg']]})).join('');
+  const elCards=MU.filter(i=>i.e===y).map(it=>muCard(it,{el:y,place:it.place,tags:[[CAT[it.cat]],[`ธาตุ${EL[y]} · ให้คุณหลัก`,'pos']]})).join('')
+    +MU.filter(i=>i.e===x).slice(0,2).map(it=>muCard(it,{el:x,place:it.place,tags:[[CAT[it.cat]],[`ธาตุ${EL[x]} · ธาตุเสริม`,'pos']]})).join('');
+  const fx=fixFor(ch,ji);
+  const fixCards=MU.filter(i=>i.e===fx.el).slice(0,2).map(it=>muCard(it,{el:fx.el,place:it.place,tags:[[CAT[it.cat]],[`ธาตุ${EL[fx.el]} ${fx.how}`,'pos']]})).join('');
+  const avoidCards=MU.filter(i=>i.e===ji).slice(0,4).map(it=>muCard(it,{el:ji,avoid:true,tags:[[`ธาตุ${EL[ji]} · ให้โทษ`,'neg']]})).join('');
+  // guardian animals
+  const yb=ch.pillars.year.b,lh=mod(1-yb,12),tr=[mod(yb+4,12),mod(yb+8,12)];
+  const ts=[2026,2027].map(Y=>{const p=P(Y-4),hit=[];if(p.b===yb)hit.push('ชงตรง');if(isClash(p.b,yb))hit.push('ชงปะทะ');if(isHarm(p.b,yb))hit.push('ชงทำร้าย');return {Y,p,hit};});
+  const hitYears=ts.filter(t=>t.hit.length);
+  // start day
+  const t0=todayYMD();let best=null;
+  for(let k=1;k<=30;k++){const d=addDays(t0,k),z=dayReading(d);if(!best||z.sc>best.z.sc)best={d,z};}
+  const hrs=bestHoursOf(ch,best.z.dp);
+  const weak=monthScoreList(ch).filter(m=>m.sc<45);
+  const mname=m=>{const a=dateFromJD(m.m.start+15+7/24);return `${TH_M[a.m-1]} ${String(a.y+543).slice(2)}`;};
+  const W0=WISH.find(w=>w.k===wish);
+  return `<section class="sec" id="s-mu">
+    <div class="sec-head"><span class="han">吉物</span><h2>ของมงคลสายมู เสริมดวง แก้เคล็ด</h2><span class="sub">คัดตามธาตุให้คุณ ธาตุให้โทษ และปีนักษัตรของคุณ</span></div>
+    <div class="panel read">
+      <div class="startday"><span class="han mu-big ${elc(y)}">開</span><div><b>วันเปิดพลังของมงคล: วัน${TH_WF[weekday(best.d)]}ที่ ${fmtD(...best.d)}</b><span class="small">คะแนนดวง ${best.z.sc} สูงสุดใน 30 วันข้างหน้า · ยามมงคล ${hrs.map(h=>`ยาม${ANIMAL[h]} ${hm(h*2-1)}–${hm(h*2+1)}`).join(', ')}</span><span class="small muted">ซื้อหรือเริ่มวางของมงคลในวันนี้ ทำความสะอาดก่อน แล้วตั้งจิตอธิษฐานขอพร</span></div></div>
+
+      <h3>ของมงคลตามเรื่องที่ขอ</h3>
+      <div class="chips">${WISH.map(w=>`<label><input type="radio" name="mwish" id="mwish-${w.k}" value="${w.k}"${w.k===wish?' checked':''}><span class="han">${w.ch}</span>${w.n}${w.k===rec.k?' <span class="rec">แนะนำ</span>':''}</label>`).join('')}</div>
+      <div class="mu-grid">${wishCards}</div>
+
+      <h3>ของมงคลเสริมธาตุให้คุณ</h3>
+      <p class="small muted">ธาตุ${EL[y]}คือธาตุที่ดวงคุณต้องการมากที่สุด ของเหล่านี้ช่วยเติมพลังได้ทุกวัน</p>
+      <div class="mu-grid">${elCards}</div>
+
+      <h3>ของแก้เคล็ดธาตุ${EL[ji]}</h3>
+      <p class="small muted">ใช้ธาตุ${EL[fx.el]}${fx.how} พกหรือวางเพิ่มในช่วงที่ดวงตก${weak.length?`: ${weak.map(mname).join(', ')}`:''}</p>
+      <div class="mu-grid">${fixCards}</div>
+
+      <h3>ของที่ไม่ควรมีมากในบ้าน</h3>
+      <div class="mu-grid">${avoidCards}</div>
+
+      <h3>สัตว์คุ้มครองปีเกิด และแก้ชง</h3>
+      <p class="small">คุณเกิดปี${ANIMAL[yb]} (${ANIMAL_EN[yb]}) สัตว์ที่ผสานกับปีเกิดเป็นเครื่องรางคุ้มครองได้ดีที่สุด</p>
+      <div class="mu-grid">
+        ${muCard({zh:BRANCHES[lh],n:`ตุ๊กตาหรือจี้รูป${ANIMAL_EN[lh]} (ปี${ANIMAL[lh]})`,use:'คู่ผสาน (六合) ช่วยดึงผู้อุปถัมภ์และแก้ชง'},{el:BR_EL[lh],place:'พกติดตัว หรือวางบนโต๊ะทำงาน',tags:[['六合 คู่ผสาน','pos']]})}
+        ${muCard({zh:tr.map(b=>BRANCHES[b]).join(''),n:`${ANIMAL_EN[tr[0]]}และ${ANIMAL_EN[tr[1]]} (ปี${ANIMAL[tr[0]]} ปี${ANIMAL[tr[1]]})`,use:'กลุ่มสามประสาน (三合) เสริมทีมงานและแนวร่วม'},{el:BR_EL[tr[0]],place:'วางเป็นชุดสามตัวรวมนักษัตรของคุณ',tags:[['三合 สามประสาน','pos']]})}
+      </div>
+      ${hitYears.length?hitYears.map(t=>`<p class="note">ปี ${t.Y+543} (${pname(t.p)} ${ANIMAL[t.p.b]}) คุณ${t.hit.join(' ')} · แก้เคล็ด: พกป้ายยันต์ไท้ส่วยปี${ANIMAL[t.p.b]} ไหว้ไท้ส่วยเอี๊ยต้นปีจีน พกตุ๊กตา${ANIMAL_EN[lh]}คู่ผสาน และวางปี่เซียะวัสดุ${MAT[y].split(' ')[0]}</p>`).join(''):`<p class="small muted">ปี 2569–2570 ไม่ชงกับปีเกิด ไม่จำเป็นต้องแก้ชง</p>`}
+
+      <p class="small muted">ของมงคลเป็นความเชื่อตามศาสตร์ฮวงจุ้ยและโหราศาสตร์จีน ช่วยเรื่องกำลังใจและการวางเป้าหมาย ควรเลือกตามงบที่เหมาะสม</p>
+    </div>
+  </section>`;
+}
+function bindMu(){
+  document.querySelectorAll('input[name=mwish]').forEach(i=>i.onchange=()=>{
+    MU_ST.wish=i.value;const s=document.getElementById('s-mu');
+    const tmp=document.createElement('div');tmp.innerHTML=muHTML(CH);s.replaceWith(tmp.firstElementChild);bindMu();
+    const n=document.getElementById('mwish-'+i.value);if(n)n.focus();
+  });
+}
+
 /* ===== render ===== */
 let CH=null,SEL=null,IS_SAMPLE=false;
 
@@ -913,6 +1510,10 @@ function render(){
 
   ${boostHTML(ch)}
 
+  ${muHTML(ch)}
+
+  ${wallHTML(ch)}
+
   <section class="sec" id="s-today">
     <div class="sec-head"><span class="han">日运</span><h2>ดวงรายวันเฉพาะคุณ</h2><span class="sub">เทียบก้านและกิ่งของวันกับผังดวง พร้อมสีเสื้อเสริมดวง</span></div>
     <div id="dayBox"></div>
@@ -931,6 +1532,8 @@ function render(){
   </section>`;
   renderDay();
   renderMonths();
+  bindMu();
+  initWall();
 }
 
 function dayReading(ymd){
