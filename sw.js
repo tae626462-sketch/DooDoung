@@ -1,5 +1,5 @@
 /* ดวงจีนโป๊ยหยี่ — service worker: offline app shell + cached fonts */
-const VER = 'bazi-v2';
+const VER = 'bazi-v5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -13,7 +13,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   // Google Fonts: cache first
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com' || url.hostname === 'cdnjs.cloudflare.com' || url.hostname === 'cdn.jsdelivr.net') {
     e.respondWith(caches.open('bazi-fonts').then(async c => {
       const hit = await c.match(req);
       if (hit) return hit;

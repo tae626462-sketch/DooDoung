@@ -266,6 +266,22 @@ input[type=text],input[type=date],input[type=time],input[type=number],select{bac
 .startday>div{display:flex;flex-direction:column;gap:2px;min-width:0}
 .mu-big{font-size:2.4rem;line-height:1}
 @media (max-width:640px){.mu-grid{grid-template-columns:1fr}}
+/* share + install */
+.mast{flex-wrap:wrap}
+.mast>div:nth-child(2){flex:1;min-width:0}
+.hbtns{display:flex;gap:8px;flex:none;flex-wrap:wrap}
+.hbtns .btn{min-height:40px}
+.share{margin:-6px 0 16px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.share .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.share-grid{display:grid;grid-template-columns:152px minmax(0,1fr);gap:18px;align-items:start}
+.qr{width:152px;height:152px;background:#fff;border-radius:10px;padding:6px;border:1px solid var(--line)}
+.qr svg{width:100%;height:100%;display:block}
+.share-r{display:flex;flex-direction:column;gap:8px;min-width:0}
+.copyrow{display:flex;gap:6px}
+.copyrow input{flex:1;min-width:0;font-size:16px}
+.share-btns{display:flex;gap:6px;flex-wrap:wrap}
+a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+@media (max-width:640px){.hbtns{flex-basis:100%}.hbtns .btn{flex:1;justify-content:center}.share-grid{grid-template-columns:1fr;justify-items:center}.share-r{width:100%}}
 footer{margin-top:40px;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
 
 @media (max-width:640px){
@@ -305,13 +321,25 @@ img{max-width:100%}
       <h1>ดวงจีนโป๊ยหยี่</h1>
       <p>ผูกดวง 8 ตัว 4 แถว (八字) ด้วยเวลาสุริยคติจริงจากพิกัดสถานที่เกิด</p>
     </div>
-    <button class="btn inst-btn" id="instBtn" type="button">ติดตั้งแอพ</button>
+    <div class="hbtns"><button class="btn" id="shareBtn" type="button">แชร์แอพ</button><button class="btn primary inst-btn" id="instBtn" type="button">ติดตั้งแอพ</button></div>
   </header>
   <div class="panel inst" id="instBox" hidden>
     <div class="row"><b>ติดตั้งลงหน้าจอโฮม</b><button class="btn" id="instClose" type="button">ปิด</button></div>
     <div id="instIOS"><b>iPhone / iPad (Safari)</b><ol><li>กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรชี้ขึ้น) ด้านล่างจอ</li><li>เลื่อนลงแล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</li><li>กด "เพิ่ม" มุมขวาบน</li></ol><p class="small muted">ถ้าเปิดจาก LINE หรือ Facebook ให้กด "เปิดใน Safari" ก่อน</p></div>
     <div id="instAnd"><b>Android (Chrome)</b><ol><li>กดเมนู ⋮ มุมขวาบน</li><li>เลือก "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"</li><li>กด "ติดตั้ง"</li></ol></div>
     <div id="instPC"><b>คอมพิวเตอร์ (Chrome / Edge)</b><ol><li>กดไอคอนติดตั้ง ⊕ ท้ายช่อง URL</li><li>กด "ติดตั้ง"</li></ol></div>
+  </div>
+  <div class="panel share" id="shareBox" hidden>
+    <div class="row"><b>แชร์แอพให้เพื่อน</b><button class="btn" id="shareClose" type="button">ปิด</button></div>
+    <div class="share-grid">
+      <div class="qr" id="shareQR" role="img" aria-label="QR โค้ดลิงก์แอพ"></div>
+      <div class="share-r">
+        <label class="f" for="shareUrl">ลิงก์แอพ</label>
+        <div class="copyrow"><input type="text" id="shareUrl" readonly><button class="btn primary" id="shareCopy" type="button">คัดลอก</button></div>
+        <div class="share-btns"><button class="btn" id="shareNative" type="button">แชร์…</button><a class="btn" id="shareLine" target="_blank" rel="noopener">ส่งทาง LINE</a><a class="btn" id="shareFb" target="_blank" rel="noopener">แชร์ Facebook</a></div>
+        <p class="small muted" id="shareNote"></p>
+      </div>
+    </div>
   </div>
 
   <details class="form panel" id="formBox">
@@ -364,6 +392,7 @@ img{max-width:100%}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 /* ===== BaZi engine (no DOM) ===== */
 const STEMS='甲乙丙丁戊己庚辛壬癸';
@@ -1711,6 +1740,49 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>document.getEl
 let saved=null;try{saved=JSON.parse(localStorage.getItem('bazi-input')||'null');}catch(_){}
 if(saved&&saved.y){fillForm(saved);run(saved,false);}
 else{fillForm({...SAMPLE,name:''});$('#bdate').value='';run(SAMPLE,true);}
+</script>
+<script>
+/* ===== share + install ===== */
+{
+  const ARTIFACT_URL='https://claude.ai/artifact/FzGLdjJAcLJ3r8zisGhyyp';
+  const IN_ARTIFACT=window.APP_ENV==='artifact';
+  const url=IN_ARTIFACT?ARTIFACT_URL:location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'');
+  const title='ดวงจีนโป๊ยหยี่';
+  const text='ผูกดวงจีน 8 ตัว 4 แถว ด้วยเวลาสุริยคติจริง ดูธาตุให้คุณ ดวงรายวัน สีเสื้อ ทำนาย 12 เดือน ของมงคล และวอลเปเปอร์ 3D เสริมดวง';
+  const box=document.getElementById('shareBox'),enc=encodeURIComponent(url);
+  document.getElementById('shareUrl').value=url;
+  document.getElementById('shareLine').href=`https://social-plugins.line.me/lineit/share?url=${enc}`;
+  document.getElementById('shareFb').href=`https://www.facebook.com/sharer/sharer.php?u=${enc}`;
+  const note=document.getElementById('shareNote');
+  note.textContent=IN_ARTIFACT
+    ?'หน้านี้เป็นตัวอย่างบน Claude เพื่อนจะเปิดลิงก์ได้เมื่อคุณเปิดแชร์ที่ปุ่ม Share ของหน้า ถ้าต้องการให้ติดตั้งลงมือถือได้ ให้แชร์ลิงก์ GitHub Pages ของแอพแทน'
+    :'เพื่อนสแกน QR หรือเปิดลิงก์ แล้วกด "ติดตั้งแอพ" ที่มุมขวาบนได้ทันที';
+  const qr=document.getElementById('shareQR');
+  try{
+    if(window.qrcode){const q=qrcode(0,'M');q.addData(url);q.make();qr.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});}
+    else qr.hidden=true;
+  }catch(_){qr.hidden=true;}
+  const nat=document.getElementById('shareNative');
+  nat.hidden=IN_ARTIFACT||!navigator.share;
+  nat.onclick=async()=>{try{await navigator.share({title,text,url});}catch(_){}};
+  document.getElementById('shareCopy').onclick=async e=>{
+    const inp=document.getElementById('shareUrl'),b=e.currentTarget;
+    try{await navigator.clipboard.writeText(`${title} — ${text}\n${url}`);b.textContent='คัดลอกแล้ว';}
+    catch(_){inp.focus();inp.select();b.textContent='กด Ctrl+C / คัดลอก';}
+    setTimeout(()=>{b.textContent='คัดลอก';},2200);
+  };
+  const open=()=>{box.hidden=false;const ib=document.getElementById('instBox');if(ib)ib.hidden=true;box.scrollIntoView({behavior:'smooth',block:'nearest'});};
+  document.getElementById('shareBtn').onclick=open;
+  document.getElementById('shareClose').onclick=()=>{box.hidden=true;};
+  if(location.hash==='#share')open();
+  if(IN_ARTIFACT){
+    document.addEventListener('DOMContentLoaded',()=>{
+      const old=document.getElementById('instBtn');if(!old)return;
+      const b=old.cloneNode(true);old.replaceWith(b);b.hidden=false;
+      b.onclick=()=>{open();note.textContent='ติดตั้งลงหน้าจอโฮมได้เมื่อเปิดแอพจากลิงก์ GitHub Pages ไม่สามารถติดตั้งจากหน้าตัวอย่างบน Claude ได้ แชร์หน้านี้ได้ที่ปุ่ม Share ของหน้า';};
+    });
+  }
+}
 </script>
 
 <script>
